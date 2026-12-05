@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monthbook</title>
+    <meta
+      name="description"
+      content="A month ledger. Needs, wants, and savings against a 50/30/20 split. Data stays in this browser."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%23f3ecdf' width='16' height='16'/%3E%3Cpath d='M3 12 V4 h2.2 v8z M7 12 V7 h2.2 v5z M11 12 V5.5 h2.2 V12z' fill='%23241c14'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">A month ledger</p>
+        <h1>Monthbook</h1>
+      </div>
+      <div class="month-switch">
+        <button type="button" id="prev">Prev</button>
+        <h2 id="month-label"></h2>
+        <button type="button" id="next">Next</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-live="polite">
+        <p class="kicker" id="hero-kicker">Left over</p>
+        <p class="hero-num" id="hero-num">—</p>
+        <p class="hero-sub" id="hero-sub"></p>
+      </section>
+
+      <section class="meters" id="meters" aria-label="Split against 50/30/20"></section>
+
+      <section class="panel">
+        <form id="form">
+          <div class="fields">
+            <label>
+              Name
+              <input id="label" name="label" type="text" maxlength="80" placeholder="Mess, bus pass, tutoring" required />
+            </label>
+            <label>
+              Amount
+              <input id="amount" name="amount" type="number" inputmode="decimal" min="1" step="1" placeholder="500" required />
+            </label>
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+          </div>
+          <fieldset>
+            <legend>What is it</legend>
+            <div class="types" id="types">
+              <label><input type="radio" name="type" value="income" /> Income</label>
+              <label><input type="radio" name="type" value="need" checked /> Need</label>
+              <label><input type="radio" name="type" value="want" /> Want</label>
+              <label><input type="radio" name="type" value="saving" /> Saved</label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <button type="submit" class="primary">Add</button>
+            <p id="error" class="error" role="alert"></p>
+          </div>
+        </form>
+
+        <ul id="list" class="list"></ul>
+
+        <div class="row-actions">
+          <button type="button" id="sample">Load sample month</button>
+          <button type="button" id="clear">Clear this month</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>50% needs, 30% wants, 20% saved. A guide, not a rule. This month stays in this browser.</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
